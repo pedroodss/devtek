@@ -1,0 +1,1267 @@
+/* ============================= */
+/* IMPORTS & VARIÁVEIS */
+/* ============================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+
+:root {
+    --fundo: #ffffff;
+    --cor-escura: #0D0D0D;
+
+    /* Fontes responsivas */
+    --h1: clamp(1.8rem, 4vw, 2.6rem);
+    --h2: clamp(1.6rem, 3vw, 2rem);
+    --texto: clamp(0.95rem, 2.4vw, 1.1rem);
+}
+
+/* ============================= */
+/* RESET */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--fundo);
+    color: var(--cor-escura);
+    line-height: 1.5;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 10%;
+    background: var(--fundo);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    /* TRANSIÇÃO ADICIONADA: só isso foi incluído para suavizar a mudança */
+    transition: background-color .30s ease, padding .30s ease, box-shadow .30s ease;
+}
+
+/* regra que já existia — mantém a cor ao rolar */
+#header.scrolled {
+    background-color: var(--cor-escura);
+    /* altera aqui só se quiser outra cor */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    /* opcional: diminuir padding ao rolar (comente se não quiser) */
+    padding: 12px 10%;
+}
+
+/* textos e ícones do header em estado scrolled */
+#header.scrolled nav ul li a {
+    color: #ffffff;
+}
+
+#header.scrolled nav ul li a:hover {
+    color: #ccc;
+}
+
+#header.scrolled .menu-toggle div {
+    background-color: #ffffff;
+}
+
+
+
+.logo {
+    width: 250px;
+}
+
+/* inverter o logo (se quiser branco) - mantém sua regra original */
+#header.scrolled #logo {
+    filter: brightness(0) invert(1);
+}
+
+@media (max-width: 768px) {
+    #header.scrolled nav ul li a {
+        color: #0D0D0D;
+        /* volta a cor normal */
+    }
+
+    #header.scrolled nav ul li a:hover {
+        color: #111;
+        /* cor do hover normal */
+    }
+}
+
+/* MENU DESKTOP */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 26px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #0D0D0D;
+    font-weight: 500;
+    font-size: var(--texto);
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: #111;
+}
+
+/* MENU MOBILE */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle div {
+    width: 28px;
+    height: 3px;
+    background: var(--cor-escura);
+    transition: .3s;
+    border-radius: 2px;
+}
+
+.menu-toggle.active div:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.active div:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* ============================= */
+/* HERO */
+/* ============================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 10%;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    max-width: 520px;
+}
+
+.hero-text h1 {
+    font-size: 50px;
+    margin-bottom: 18px;
+    line-height: 1.18;
+    color: #0D0D0D;
+}
+
+.hero-text p {
+    font-size: 20px;
+    margin-bottom: 22px;
+    color: #0D0D0D;
+}
+
+.hero-text button {
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: none;
+    background: var(--cor-escura);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: .3s;
+}
+
+.hero-text button:hover {
+    background: #111;
+}
+
+/* MOCKUP */
+.mock-box {
+    width: clamp(240px, 40vw, 320px);
+    height: clamp(340px, 50vw, 440px);
+    background: linear-gradient(180deg, #e0f2fe, #fff);
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================= */
+/* FEATURES */
+/* ============================= */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    padding: 70px 10%;
+    gap: 26px;
+}
+
+.feature {
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+}
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+@media (max-width: 768px) {
+    .contato {
+        padding: 50px 6%;
+    }
+
+    .conteudo-contato {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .form-contato button {
+        width: 100%;
+    }
+}
+
+/* ============================= */
+/* FUNCIONALIDADES */
+/* ============================= */
+.funcionalidades {
+    padding: 80px 10%;
+    text-align: center;
+    background: var(--fundo);
+}
+
+.func-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.func-item {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: .3s;
+}
+
+.func-item:hover {
+    transform: translateY(-6px);
+}
+
+.funcionalidades p {
+    padding-bottom: 25px;
+    color: #0D0D0D;
+    font-size: 1.1rem;
+}
+
+.fa-solid {
+    color: #0D0D0D;
+}
+
+/* ============================= */
+/* SOBRE - MELHORADO */
+/* ============================= */
+.sobre {
+    background: #0D0D0D;
+    padding: 100px 10%;
+    color: #ffffff;
+}
+
+.sobre .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sobre-header {
+    max-width: 720px;
+    margin-bottom: 70px;
+}
+
+.sobre-header h2 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.sobre-header p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #d1d1d1;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    margin-bottom: 70px;
+}
+
+.card {
+    background: #141414;
+    padding: 34px 30px;
+    border-radius: 22px;
+    border: 1px solid #1f1f1f;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.card.destaque {
+    border: 1px solid #ffffff;
+    background: #0D0D0D;
+}
+
+.titulo-icone {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.titulo-icone i {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cfcfcf;
+}
+
+/* Texto institucional */
+.sobre-texto {
+    max-width: 820px;
+}
+
+.sobre-texto p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #dcdcdc;
+    margin-bottom: 16px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .sobre {
+        padding: 80px 7%;
+    }
+
+    .sobre-header {
+        margin-bottom: 50px;
+    }
+}
+
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+.footer {
+    background: #0D0D0D;
+    color: #ffffff;
+    padding: 70px 10% 30px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+/* Branding */
+.footer-brand img {
+    width: 180px;
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cfcfcf;
+    max-width: 300px;
+}
+
+/* Links */
+.footer-links h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #cfcfcf;
+}
+
+.footer-links ul li a {
+    color: #cfcfcf;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: #ffffff;
+}
+
+/* Bottom */
+.footer-bottom {
+    border-top: 1px solid #1f1f1f;
+    margin-top: 50px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #aaaaaa;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 60px 7% 30px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+}
+
+
+/* ============================= */
+/* RESPONSIVIDADE */
+/* ============================= */
+@media (max-width: 900px) {
+    .hero {
+        padding: 50px 7%;
+        text-align: center;
+    }
+
+    .hero-text button {
+        width: 100%;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Menu */
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        top: 70px;
+        right: 5%;
+        width: 75%;
+        padding: 26px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        gap: 20px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    /* Hero */
+    .hero {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .mock-box {
+        margin-top: 20px;
+    }
+
+    /* Features */
+    .features {
+        grid-template-columns: 1fr;
+        padding: 50px 7%;
+    }
+
+    /* Contato */
+    .conteudo-contato {
+        flex-direction: column;
+    }
+
+    /* Funcionalidades */
+    .func-grid {
+        grid-template-columns: 1fr;
+        padding: 50px 7%;
+    }
+
+    .logo {
+        width: 180px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 1.7rem;
+    }
+
+    .mock-box {
+        width: 220px;
+        height: 320px;
+    }
+
+    nav ul {
+        width: 85%;
+        right: 7%;
+    }
+}
+
+/* --- WhatsApp Icon + Bubble --- */
+.whatsapp-wrapper {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+}
+
+.whatsapp-float {
+    background: #25D366;
+    color: #fff;
+    font-size: 22px;
+    border-radius: 50%;
+    padding: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    transition: transform 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08);
+}
+
+/* Balão animado */
+.whatsapp-bubble {
+    position: absolute;
+    right: 70px;
+    bottom: 8px;
+    background: #ffffff;
+    color: #111;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.whatsapp-bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .whatsapp-bubble {
+        font-size: 0.8rem;
+        right: 60px;
+        bottom: 6px;
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* ============================= */
+/* DIVISOR CURVADO ENTRE SECTIONS */
+/* ============================= */
+
+/* --- Divisor Esquerdo (entra pela esquerda) --- */
+.divisor-curvo {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    /* ALTURA IGUAL PARA TODOS */
+    overflow: hidden;
+}
+
+.divisor-curvo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    /* LARGURA PADRÃO */
+    height: 100%;
+    background: var(--cor-escura);
+    /* cor da próxima section */
+    border-bottom-right-radius: 50px;
+    /* curva */
+}
+
+
+/* --- Divisor Direito (entra pela direita) --- */
+.divisor-direito {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    /* MESMA ALTURA */
+    overflow: hidden;
+}
+
+.divisor-direito::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    /* MESMA LARGURA */
+    height: 100%;
+    background: var(--cor-escura);
+    /* cor da próxima section */
+    border-top-left-radius: 50px;
+    /* curva invertida */
+}
+
+
+/* ================================
+   SECTION BASE
+================================ */
+.pricing {
+    padding: 96px 24px;
+    background: linear-gradient(180deg,
+            #ffffff 0%,
+            #f5f5f5 100%);
+    font-family: 'Space Grotesk', Arial, Helvetica, sans-serif
+}
+
+/* ================================
+   HEADER
+================================ */
+.pricing-header {
+    max-width: 640px;
+    margin: 0 auto 64px;
+    text-align: center;
+}
+
+.pricing-header h2 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #000000;
+    margin-bottom: 12px;
+}
+
+.pricing-header p {
+    font-size: 1.05rem;
+    color: #444444;
+    line-height: 1.6;
+}
+
+/* ================================
+   GRID
+================================ */
+.pricing-cards {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* ================================
+   CARD BASE
+================================ */
+.pricing-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 44px 36px;
+    border: 1px solid #e5e5e5;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.06),
+        0 2px 6px rgba(0, 0, 0, 0.04);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.12),
+        0 16px 32px rgba(0, 0, 0, 0.08);
+    border-color: #000000;
+}
+
+/* ================================
+   CONTENT
+================================ */
+.pricing-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 16px;
+}
+
+.price {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #000000;
+    margin-bottom: 8px;
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555555;
+}
+
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 40px;
+}
+
+.pricing-card ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #333333;
+    margin-bottom: 14px;
+}
+
+.pricing-card ul li::before {
+    content: "✓";
+    font-weight: 700;
+    color: #000000;
+}
+
+/* ================================
+   BUTTON
+================================ */
+.pricing-card button {
+    width: 100%;
+    padding: 16px 0;
+    border-radius: 14px;
+    border: 1px solid #000000;
+    background: #000000;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.pricing-card button:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================
+   FEATURED PLAN
+================================ */
+.pricing-card.featured {
+    background: var(--cor-escura);
+    color: #f5f5f5;
+    border: none;
+    transform: scale(1.06);
+
+}
+
+.pricing-card.featured h3,
+.pricing-card.featured .price {
+    color: #ffffff;
+}
+
+.pricing-card.featured .price span {
+    color: #cccccc;
+}
+
+.pricing-card.featured ul li {
+    color: #e5e5e5;
+}
+
+.pricing-card.featured ul li::before {
+    color: #ffffff;
+}
+
+.pricing-card.featured button {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+}
+
+.pricing-card.featured button:hover {
+    background: #e5e5e5;
+    box-shadow: 0 14px 40px rgba(255, 255, 255, 0.35);
+}
+
+/* ================================
+   BADGE
+================================ */
+.badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: #000000;
+    padding: 6px 18px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1px solid #000000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 640px) {
+    .pricing {
+        padding: 72px 16px;
+    }
+
+    .pricing-card.featured {
+        transform: scale(1);
+    }
+}
+
+
+
+
+/* ============================= */
+/* COMO FUNCIONA */
+/* ============================= */
+.como-funciona {
+    padding: 90px 10%;
+    background: #ffffff;
+    text-align: center;
+}
+
+.como-funciona h2 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #0D0D0D;
+}
+
+.como-funciona .subtitle {
+    max-width: 640px;
+    margin: 0 auto 60px;
+    font-size: 1.05rem;
+    color: #444;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.step {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 36px 28px;
+    border: 1px solid #e5e5e5;
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.06),
+        0 4px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.step:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.12),
+        0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.step-number {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    background: #000000;
+    padding: 10px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.step h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #000000;
+}
+
+.step p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #333333;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .como-funciona {
+        padding: 70px 7%;
+    }
+}
+
+/* ============================= */
+/* PARA QUEM É O SISTEMA */
+/* ============================= */
+.publico-alvo {
+    padding: 100px 10%;
+    background: #ffffff;
+}
+
+.publico-alvo .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.publico-header {
+    max-width: 700px;
+    margin-bottom: 70px;
+}
+
+.publico-header h2 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 14px;
+    color: #000;
+}
+
+.publico-header p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Grid */
+.publico-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+}
+
+.publico-card {
+    background: #ffffff;
+    padding: 36px 28px;
+    border-radius: 22px;
+    border: 1px solid #e5e5e5;
+    text-align: left;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.publico-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.12);
+}
+
+.publico-card i {
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+    color: #000;
+}
+
+.publico-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.publico-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .publico-alvo {
+        padding: 80px 7%;
+    }
+}
+
+
+
+
+/* ... (Mantenha o seu CSS anterior até a parte do Dropdown) ... */
+
+/* ============================= */
+/* DROPDOWN - ESTRUTURA BASE */
+/* ============================= */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: var(--texto);
+    transition: color .30s ease;
+}
+
+.dropbtn i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease, color .30s ease;
+    color: inherit;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    z-index: 1000;
+    top: 120%;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.dropdown-content a {
+    color: #0D0D0D !important;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+    transition: background 0.3s;
+}
+
+/* ============================= */
+/* CONTROLE DE CORES (SCROLLED) */
+/* ============================= */
+
+#header.scrolled .dropbtn,
+#header.scrolled .dropbtn i {
+    color: #ffffff !important;
+}
+
+/* ============================= */
+/* COMPORTAMENTO DESKTOP */
+/* ============================= */
+
+@media (min-width: 769px) {
+    .dropdown:hover .dropdown-content {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .dropdown:hover .dropbtn i {
+        transform: rotate(180deg);
+    }
+}
+
+/* ============================= */
+/* COMPORTAMENTO MOBILE */
+/* ============================= */
+
+@media (max-width: 768px) {
+    nav ul {
+        height: auto;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropbtn {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .dropdown-content {
+        position: static;
+        /* Faz empurrar os itens para baixo */
+        display: none;
+        width: 100%;
+        box-shadow: none;
+        padding-left: 20px;
+        border: none;
+    }
+
+    .dropdown.active .dropdown-content {
+        display: block;
+    }
+
+    .dropdown.active .dropbtn i {
+        transform: rotate(180deg);
+    }
+
+    /* Garante cor escura no menu lateral mobile */
+    #header.scrolled nav ul li.dropdown .dropbtn,
+    #header.scrolled nav ul li.dropdown .dropbtn i {
+        color: #0D0D0D !important;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.show-element {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Estilos do Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 22px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    animation: modalIn 0.4s ease-out;
+}
+
+@keyframes modalIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+}
+
+#modal-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #0D0D0D;
+}
+
+#modal-features {
+    text-align: left;
+    margin-top: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+#modal-features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#modal-features li::before {
+    content: "→ ";
+    font-weight: bold;
+}
